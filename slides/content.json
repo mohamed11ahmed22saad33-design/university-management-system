@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "title": "University Management System",
+    "subtitle": "Enterprise Architecture Presentation"
+  },
+  {
+    "id": 2,
+    "title": "Problem and Scope",
+    "subtitle": "Connect students, professors, administration, and finance in one platform"
+  },
+  {
+    "id": 3,
+    "title": "EA Overview",
+    "subtitle": "Four layers: Business, Application, Data, Technology"
+  },
+  {
+    "id": 4,
+    "title": "Business Architecture",
+    "subtitle": "Students, professors, administration, registration and finance processes"
+  },
+  {
+    "id": 5,
+    "title": "Application Architecture",
+    "subtitle": "Student Portal, Professor Portal, Admin System, Payment System"
+  },
+  {
+    "id": 6,
+    "title": "Data Architecture",
+    "subtitle": "Student Database, Courses Database, Grades Database, Payments Database"
+  },
+  {
+    "id": 7,
+    "title": "Technology Architecture",
+    "subtitle": "Web Server, Database Server, Network, Cloud Hosting and Security"
+  },
+  {
+    "id": 8,
+    "title": "Data Flow Diagram",
+    "subtitle": "P1 Registration → P2 Enrollment → P3 Attendance → P4 Results → P5 Payment"
+  },
+  {
+    "id": 9,
+    "title": "Flowchart",
+    "subtitle": "Registration → Enrollment → Attendance → Exam Result → Fee Payment → Clearance"
+  },
+  {
+    "id": 10,
+    "title": "API & Postman Evidence",
+    "subtitle": "Real test runs: 15 endpoints, 3 screenshots, 2xx/4xx responses"
+  },
+  {
+    "id": 11,
+    "title": "Requirements Traceability",
+    "subtitle": "R1..R8 mapped to four EA layers and four user roles"
+  },
+  {
+    "id": 12,
+    "title": "Deliverables and Repository",
+    "subtitle": "GitHub: diagrams, screenshots, docs, PDF; only finished artifacts"
+  },
+  {
+    "id": 13,
+    "title": "Conclusion",
+    "subtitle": "Consistent EA package ready for university assignment presentation"
+  }
+]
