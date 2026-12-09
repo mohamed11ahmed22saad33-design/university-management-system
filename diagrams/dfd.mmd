@@ -1,0 +1,15 @@
+flowchart TD
+Student --> P1[Student Registration]
+P1 --> DS1[Student DB]
+P2 --> CS1[Course Enrollment]
+P2 --> DS2[Course DB]
+P3 --> AT1[Attendance Tracking]
+P3 --> DS3[Attendance DB]
+P4 --> ER1[Exam Results Entry]
+P4 --> DS4[ExamResult DB]
+P5 --> TF1[Tuition Fee Payment]
+P5 --> DS5[Payment DB]
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 --> P5

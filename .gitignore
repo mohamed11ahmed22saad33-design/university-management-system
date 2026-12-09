@@ -1,0 +1,20 @@
+# Working files — not for GitHub
+api/
+tests/
+tools/
+generate-pptx.js
+create-pptx.ps1
+export-pdf.ps1
+
+# PowerShell scripts
+*.ps1
+
+# Output artifacts (replace with final versions)
+slides/presentation.pptx
+slides/presentation.pdf
+
+# Diagrams: source files are .mmd; PNG render is user-dependent
+diagrams/*.mmd
+
+# Temporary render page
+tools/render-diagrams.html
