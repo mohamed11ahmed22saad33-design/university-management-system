@@ -1,0 +1,186 @@
+{
+  "requirements": [
+    { "id": "R1", "description": "Manage student registration — capture student personal data, verify eligibility, issue student IDs." },
+    { "id": "R2", "description": "Manage course enrollment — allow students to register for courses, enforce prerequisites, track capacity." },
+    { "id": "R3", "description": "Track attendance — record student presence in lectures and labs, flag excessive absences." },
+    { "id": "R4", "description": "Record exam results / grades — enter scores, calculate final grades, release results to students." },
+    { "id": "R5", "description": "Manage tuition fee payments — invoice students, record payments, track payment status and overdue accounts." },
+    { "id": "R6", "description": "Manage professor and employee information — maintain staff records, qualifications, contact details, and role assignments." },
+    { "id": "R7", "description": "Describe the four Enterprise Architecture layers: Business, Application, Data, and Technology." },
+    { "id": "R8", "description": "Identify the four user roles: Admin, Student, Professor, and Finance." }
+  ],
+
+  "entities": [
+    {
+      "id": "Student",
+      "name": "Student",
+      "attributes": [
+        { "name": "studentId", "type": "string", "key": true, "nullable": false },
+        { "name": "firstName", "type": "string", "key": false, "nullable": false },
+        { "name": "lastName", "type": "string", "key": false, "nullable": false },
+        { "name": "email", "type": "string", "key": false, "nullable": true },
+        { "name": "enrollmentDate", "type": "string", "key": false, "nullable": false }
+      ],
+      "relations": [
+        { "from": "Student", "to": "Enrollment", "cardinality": "1", "label": "enrolls in" },
+        { "from": "Student", "to": "Attendance", "cardinality": "1", "label": "has attendance records for" },
+        { "from": "Student", "to": "ExamResult", "cardinality": "1", "label": "receives exam results for" },
+        { "from": "Student", "to": "Payment", "cardinality": "1", "label": "makes payments for" }
+      ]
+    },
+    {
+      "id": "Course",
+      "name": "Course",
+      "attributes": [
+        { "name": "courseId", "type": "string", "key": true, "nullable": false },
+        { "name": "title", "type": "string", "key": false, "nullable": false },
+        { "name": "credits", "type": "number", "key": false, "nullable": false },
+        { "name": "department", "type": "string", "key": false, "nullable": true }
+      ],
+      "relations": [
+        { "from": "Course", "to": "Enrollment", "cardinality": "1", "label": "has enrollments in" },
+        { "from": "Course", "to": "Attendance", "cardinality": "1", "label": "has attendance records for" },
+        { "from": "Course", "to": "ExamResult", "cardinality": "1", "label": "has exam results for" }
+      ]
+    },
+    {
+      "id": "Enrollment",
+      "name": "Enrollment",
+      "attributes": [
+        { "name": "enrollmentId", "type": "string", "key": true, "nullable": false },
+        { "name": "grade", "type": "string", "key": false, "nullable": true }
+      ],
+      "relations": [
+        { "from": "Enrollment", "to": "Student", "cardinality": "1", "label": "belongs to" },
+        { "from": "Enrollment", "to": "Course", "cardinality": "1", "label": "for course" }
+      ]
+    },
+    {
+      "id": "Attendance",
+      "name": "Attendance",
+      "attributes": [
+        { "name": "attendanceId", "type": "string", "key": true, "nullable": false },
+        { "name": "present", "type": "boolean", "key": false, "nullable": false },
+        { "name": "date", "type": "string", "key": false, "nullable": false }
+      ],
+      "relations": [
+        { "from": "Attendance", "to": "Student", "cardinality": "1", "label": "for student" },
+        { "from": "Attendance", "to": "Course", "cardinality": "1", "label": "in course" }
+      ]
+    },
+    {
+      "id": "ExamResult",
+      "name": "ExamResult",
+      "attributes": [
+        { "name": "resultId", "type": "string", "key": true, "nullable": false },
+        { "name": "score", "type": "number", "key": false, "nullable": false },
+        { "name": "grade", "type": "string", "key": false, "nullable": true }
+      ],
+      "relations": [
+        { "from": "ExamResult", "to": "Student", "cardinality": "1", "label": "for student" },
+        { "from": "ExamResult", "to": "Course", "cardinality": "1", "label": "in course" }
+      ]
+    },
+    {
+      "id": "Payment",
+      "name": "Payment",
+      "attributes": [
+        { "name": "paymentId", "type": "string", "key": true, "nullable": false },
+        { "name": "amount", "type": "number", "key": false, "nullable": false },
+        { "name": "status", "type": "string", "key": false, "nullable": false },
+        { "name": "datePaid", "type": "string", "key": false, "nullable": true }
+      ],
+      "relations": [
+        { "from": "Payment", "to": "Student", "cardinality": "1", "label": "from student" }
+      ]
+    },
+    {
+      "id": "Professor",
+      "name": "Professor",
+      "attributes": [
+        { "name": "professorId", "type": "string", "key": true, "nullable": false },
+        { "name": "firstName", "type": "string", "key": false, "nullable": false },
+        { "name": "lastName", "type": "string", "key": false, "nullable": false },
+        { "name": "email", "type": "string", "key": false, "nullable": true },
+        { "name": "department", "type": "string", "key": false, "nullable": true }
+      ],
+      "relations": []
+    },
+    {
+      "id": "Staff",
+      "name": "Staff",
+      "attributes": [
+        { "name": "staffId", "type": "string", "key": true, "nullable": false },
+        { "name": "firstName", "type": "string", "key": false, "nullable": false },
+        { "name": "lastName", "type": "string", "key": false, "nullable": false },
+        { "name": "role", "type": "string", "key": false, "nullable": false },
+        { "name": "email", "type": "string", "key": false, "nullable": true }
+      ],
+      "relations": []
+    }
+  ],
+
+  "processes": [
+    { "id": "P1", "name": "Student Registration", "inputs": "student personal data", "outputs": "student ID, verified record", "dataStores": "Student DB", "actor": "Admin, Student" },
+    { "id": "P2", "name": "Course Enrollment", "inputs": "student course requests", "outputs": "enrollment confirmation", "dataStores": "Enrollment DB, Course DB", "actor": "Student, Admin" },
+    { "id": "P3", "name": "Attendance Tracking", "inputs": "class session records", "outputs": "attendance status, absence flags", "dataStores": "Attendance DB", "actor": "Professor" },
+    { "id": "P4", "name": "Exam Results Entry", "inputs": "exam scores", "outputs": "final grades, released results", "dataStores": "ExamResult DB", "actor": "Professor, Admin" },
+    { "id": "P5", "name": "Tuition Fee Payment", "inputs": "invoice, payment", "outputs": "payment confirmed, status updated", "dataStores": "Payment DB, Invoice DB", "actor": "Student, Finance" }
+  ],
+
+  "flowSteps": [
+    { "id": "F1", "label": "Student registers for courses" },
+    { "id": "F2", "label": "Student attends classes" },
+    { "id": "F3", "label": "Professor takes attendance" },
+    { "id": "F4", "label": "Exam is administered" },
+    { "id": "F5", "label": "Professor enters scores" },
+    { "id": "F6", "label": "Tuition fee is invoiced" },
+    { "id": "F7", "label": "Student pays fees" },
+    { "id": "F8", "label": "Student clears all obligations" }
+  ],
+
+  "endpoints": [
+    { "id": "API-01", "method": "GET", "path": "/api/health", "description": "Health check endpoint", "expectedStatus": 200, "responseExample": "{ \"data\": { \"status\": \"ok\" } }" },
+    { "id": "API-02", "method": "POST", "path": "/api/students", "description": "Create a new student record", "requestBody": "{ \"studentId\": \"S1\", \"firstName\": \"John\", \"lastName\": \"Doe\", \"email\": \"john@example.com\", \"enrollmentDate\": \"2024-09-01\" }", "expectedStatus": 201, "responseExample": "{ \"data\": { \"id\": \"S1\" } }" },
+    { "id": "API-03", "method": "GET", "path": "/api/students", "description": "List all students", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"studentId\": \"S1\", \"firstName\": \"John\", \"lastName\": \"Doe\" } ] }" },
+    { "id": "API-04", "method": "GET", "path": "/api/students/:id", "description": "Get a single student by id", "expectedStatus": 200, "responseExample": "{ \"data\": { \"studentId\": \"S1\", \"firstName\": \"John\", \"lastName\": \"Doe\" } }" },
+    { "id": "API-05", "method": "POST", "path": "/api/courses", "description": "Create a new course record", "requestBody": "{ \"courseId\": \"C1\", \"title\": \"CS101\", \"credits\": 3, \"department\": \"Computer Science\" }", "expectedStatus": 201, "responseExample": "{ \"data\": { \"id\": \"C1\" } }" },
+    { "id": "API-06", "method": "GET", "path": "/api/courses", "description": "List all courses", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"courseId\": \"C1\", \"title\": \"CS101\", \"credits\": 3 } ] }" },
+    { "id": "API-07", "method": "POST", "path": "/api/enrollments", "description": "Enroll a student in a course", "requestBody": "{ \"studentId\": \"S1\", \"courseId\": \"C1\" }", "expectedStatus": 201, "responseExample": "{ \"data\": { \"enrollmentId\": \"E1\" } }" },
+    { "id": "API-08", "method": "GET", "path": "/api/enrollments", "description": "List all enrollments, filterable by studentId", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"enrollmentId\": \"E1\", \"studentId\": \"S1\", \"courseId\": \"C1\", \"grade\": null } ] }" },
+    { "id": "API-09", "method": "POST", "path": "/api/attendance", "description": "Record attendance for a student in a course", "requestBody": "{ \"studentId\": \"S1\", \"courseId\": \"C1\", \"present\": true, \"date\": \"2024-12-09\" }", "expectedStatus": 201, "responseExample": "{ \"data\": { \"attendanceId\": \"A1\" } }" },
+    { "id": "API-10", "method": "GET", "path": "/api/attendance", "description": "Filter attendance records by studentId", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"attendanceId\": \"A1\", \"studentId\": \"S1\", \"courseId\": \"C1\", \"present\": true, \"date\": \"2024-12-09\" } ] }" },
+    { "id": "API-11", "method": "POST", "path": "/api/results", "description": "Enter exam result for a student in a course", "requestBody": "{ \"studentId\": \"S1\", \"courseId\": \"C1\", \"score\": 85 }", "expectedStatus": 201, "responseExample": "{ \"data\": { \"resultId\": \"R1\", \"grade\": \"B\" } }" },
+    { "id": "API-12", "method": "GET", "path": "/api/results", "description": "List results filterable by studentId", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"resultId\": \"R1\", \"studentId\": \"S1\", \"courseId\": \"C1\", \"score\": 85, \"grade\": \"B\" } ] }" },
+    { "id": "API-13", "method": "POST", "path": "/api/payments", "description": "Record a tuition payment", "requestBody": "{ \"studentId\": \"S1\", \"amount\": 5000, \"status\": \"paid\" }", "expectedStatus": 201, "responseExample": "{ \"data\": { \"paymentId\": \"P1\", \"amount\": 5000, \"status\": \"paid\", \"datePaid\": \"2024-12-09\" } }" },
+    { "id": "API-14", "method": "GET", "path": "/api/payments", "description": "List all payments, filterable by studentId", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"paymentId\": \"P1\", \"studentId\": \"S1\", \"amount\": 5000, \"status\": \"paid\", \"datePaid\": \"2024-12-09\" } ] }" },
+    { "id": "API-15", "method": "GET", "path": "/api/staff", "description": "List all professors and staff", "expectedStatus": 200, "responseExample": "{ \"data\": [ { \"professorId\": \"P1\", ... }, { \"staffId\": \"S1\", ... } ] }" }
+  ],
+
+  "ea": {
+    "businessArchitecture": {
+      "students": "Students register, view grades, pay tuition",
+      "professors": "Manage courses and attendance",
+      "admin": "Manage the university, overarching oversight",
+      "finance": "Manage tuition payments, invoicing, accounts"
+    },
+    "applicationArchitecture": {
+      "studentPortal": "Student Portal — registration, grades, payments",
+      "professorPortal": "Professor Portal — course management, attendance",
+      "adminSystem": "Admin System — university-wide oversight",
+      "paymentSystem": "Payment System — tuition invoicing and recording"
+    },
+    "dataArchitecture": {
+      "studentDatabase": "Student records, enrollment history",
+      "coursesDatabase": "Course catalog, sections",
+      "gradesDatabase": "Exam results, final grades",
+      "paymentsDatabase": "Invoices, payment records"
+    },
+    "technologyArchitecture": {
+      "webServer": "Node.js HTTP server on 127.0.0.1:3000",
+      "databaseServer": "Built-in node:sqlite, file-based persistence",
+      "network": "Local network access, no external internet required for demo",
+      "cloudHosting": "N/A — local demonstration; migration path to cloud noted"
+    }
+  }
+}
