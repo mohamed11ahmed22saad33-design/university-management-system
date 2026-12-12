@@ -2,66 +2,169 @@
   {
     "id": 1,
     "title": "University Management System",
-    "subtitle": "Enterprise Architecture Presentation"
+    "subtitle": "Enterprise Architecture Presentation Package",
+    "bullets": [
+      "TOGAF-Inspired Four-Layer EA Framework",
+      "Four Roles • Four Applications • Four Data Stores • 15 API Endpoints",
+      "Single-Source Model-Driven Architecture",
+      "All artifacts verified for zero drift and consistency"
+    ],
+    "footer": "Prepared for: University Management System Assignment"
   },
   {
     "id": 2,
     "title": "Problem and Scope",
-    "subtitle": "Connect students, professors, administration, and finance in one platform"
+    "subtitle": "Connecting students, professors, administration, and finance in one unified platform",
+    "left_title": "The Challenge",
+    "left_bullets": [
+      "Disconnected systems for registration, attendance, grades, and payments",
+      "No single source of truth for student data across departments",
+      "Manual processes causing delays and errors",
+      "Limited visibility for administrators and finance teams"
+    ],
+    "right_title": "Project Scope",
+    "right_bullets": [
+      "Four user roles: Admin, Student, Professor, Finance",
+      "Four applications: Student Portal, Professor Portal, Admin System, Payment System",
+      "Four data stores: Student, Courses, Grades, Payments databases",
+      "15 REST API endpoints across 7 functional domains",
+      "Complete EA documentation and presentation package"
+    ],
+    "bottom": "Outcome: A consistent, model-driven EA package ready for university assignment submission"
   },
   {
     "id": 3,
     "title": "EA Overview",
-    "subtitle": "Four layers: Business, Application, Data, Technology"
+    "subtitle": "TOGAF-inspired four-layer architecture framework",
+    "layers": [
+      { "name": "Business", "desc": "Roles, processes, functions" },
+      { "name": "Application", "desc": "Student Portal, Professor Portal, Admin System, Payment System" },
+      { "name": "Data", "desc": "Student, Courses, Grades, Payments databases" },
+      { "name": "Technology", "desc": "Web Server, Database Server, Network, Cloud Hosting, Security" }
+    ],
+    "bottom": "Single-source JSON model drives all layers - zero drift, automatic consistency"
   },
   {
     "id": 4,
     "title": "Business Architecture",
-    "subtitle": "Students, professors, administration, registration and finance processes"
+    "subtitle": "Roles, processes, and functions",
+    "roles": [
+      { "name": "Admin", "desc": "Manages students, courses, system configuration" },
+      { "name": "Student", "desc": "Registers, enrolls, attends classes, pays fees" },
+      { "name": "Professor", "desc": "Takes attendance, enters exam results" },
+      { "name": "Finance", "desc": "Invoices tuition, tracks payment transactions" }
+    ],
+    "bottom": "Key processes: Registration → Enrollment → Attendance → Exam Results → Tuition Payment → Clearance"
   },
   {
     "id": 5,
     "title": "Application Architecture",
-    "subtitle": "Student Portal, Professor Portal, Admin System, Payment System"
+    "subtitle": "Four applications serving the university ecosystem",
+    "apps": [
+      { "name": "Student Portal", "role": "Student", "desc": "Registration, enrollment, attendance tracking, fee payments" },
+      { "name": "Professor Portal", "role": "Professor", "desc": "Attendance recording, exam result entry and management" },
+      { "name": "Admin System", "role": "Admin", "desc": "Student/course management, user administration, system configuration" },
+      { "name": "Payment System", "role": "Finance", "desc": "Tuition invoicing, payment tracking, financial reporting" }
+    ]
   },
   {
     "id": 6,
     "title": "Data Architecture",
-    "subtitle": "Student Database, Courses Database, Grades Database, Payments Database"
+    "subtitle": "Four data stores supporting all applications",
+    "stores": [
+      { "name": "Student DB", "desc": "Student profiles, registration records, personal information" },
+      { "name": "Courses DB", "desc": "Course catalog, enrollment data, academic programs" },
+      { "name": "Grades DB", "desc": "Exam results, attendance records, academic performance" },
+      { "name": "Payments DB", "desc": "Tuition invoices, payment transactions, financial records" }
+    ]
   },
   {
     "id": 7,
     "title": "Technology Architecture",
-    "subtitle": "Web Server, Database Server, Network, Cloud Hosting and Security"
+    "subtitle": "Infrastructure stack supporting the entire system",
+    "tech": [
+      { "name": "Web Server", "desc": "Node.js HTTP server, REST API endpoints" },
+      { "name": "Database Server", "desc": "SQLite database, persistent local storage" },
+      { "name": "Network", "desc": "TCP/IP, HTTP/HTTPS, client-server communication" },
+      { "name": "Cloud & Security", "desc": "Hosting, authentication, authorization, data protection" }
+    ]
   },
   {
     "id": 8,
     "title": "Data Flow Diagram",
-    "subtitle": "P1 Registration → P2 Enrollment → P3 Attendance → P4 Results → P5 Payment"
+    "subtitle": "Process flow: Registration → Enrollment → Attendance → Results → Payment",
+    "note": "Source: diagrams/dfd.mmd — export as PNG from draw.io or mermaid.live",
+    "flow": "P1 Registration → P2 Enrollment → P3 Attendance → P4 Exam Results → P5 Tuition Payment"
   },
   {
     "id": 9,
     "title": "Flowchart",
-    "subtitle": "Registration → Enrollment → Attendance → Exam Result → Fee Payment → Clearance"
+    "subtitle": "Student journey from registration to clearance",
+    "note": "Source: diagrams/flowchart.mmd — export as PNG from draw.io or mermaid.live",
+    "flow": "Registration → Enrollment → Attendance → Exam Result → Fee Payment → Clearance"
   },
   {
     "id": 10,
     "title": "API & Postman Evidence",
-    "subtitle": "Real test runs: 15 endpoints, 3 screenshots, 2xx/4xx responses"
+    "subtitle": "Real test runs: 15 endpoints, 2xx/4xx responses",
+    "bullets": [
+      "Zero-dependency Node.js API using built-in http and node:sqlite modules",
+      "15 REST endpoints across 7 functional domains",
+      "SQLite database with seeded data for testing",
+      "Postman Collection v2.1 with environment configuration",
+      "Test evidence: successful responses, 400 validation errors, collection run summary"
+    ],
+    "evidence_title": "Postman Evidence Screenshots:",
+    "evidence": [
+      "01: Successful 2xx API response",
+      "02: 400 validation error response",
+      "03: Collection run summary"
+    ]
   },
   {
     "id": 11,
     "title": "Requirements Traceability",
-    "subtitle": "R1..R8 mapped to four EA layers and four user roles"
+    "subtitle": "R1..R8 mapped to EA layers and user roles",
+    "headers": ["Requirement", "EA Layer", "User Role", "Application"],
+    "rows": [
+      ["R1", "Business", "Admin", "Admin System - Student registration management"],
+      ["R2", "Business", "Student", "Student Portal - Course enrollment management"],
+      ["R3", "Business", "Professor", "Professor Portal - Attendance tracking"],
+      ["R4", "Business", "Finance", "Admin System - Exam results recording"],
+      ["R5", "Business", "Admin", "Payment System - Tuition payments management"],
+      ["R6", "Business", "Student", "Student Portal - Professor/employee info"],
+      ["R7", "All Layers", "Admin", "All Applications - Four EA layers documentation"],
+      ["R8", "Business", "Finance", "All Applications - Four user roles identification"]
+    ]
   },
   {
     "id": 12,
     "title": "Deliverables and Repository",
-    "subtitle": "GitHub: diagrams, screenshots, docs, PDF; only finished artifacts"
+    "subtitle": "GitHub: only finished artifacts, no scratch files",
+    "bullets": [
+      "GitHub repository: university-management-system (branch: ea-package)",
+      "Single-source model: spec/model.json (drives all artifacts)",
+      "3 Mermaid diagram source files: er.mmd, dfd.mmd, flowchart.mmd",
+      "Postman Collection: 15 endpoints with environment",
+      "Jira Issues CSV: 20 Epics imported into Jira project UMS",
+      "Architecture documentation: docs/architecture.md, docs/README.md",
+      "Demo API: api/server.mjs, api/db.mjs (Node.js + SQLite)",
+      "Presentation: slides/presentation.pptx → slides/presentation.pdf"
+    ],
+    "url": "https://github.com/mohamed11ahmed22saad33-design/university-management-system"
   },
   {
     "id": 13,
     "title": "Conclusion",
-    "subtitle": "Consistent EA package ready for university assignment presentation"
+    "subtitle": "Consistent EA package ready for university assignment presentation",
+    "bullets": [
+      "Complete four-layer EA package (Business, Application, Data, Technology)",
+      "Consistent artifacts driven by single-source JSON model",
+      "Working demo API with real Postman test evidence",
+      "20 Jira Epics tracking all project deliverables",
+      "Professional presentation ready for university assignment",
+      "All artifacts verified for zero drift and consistency"
+    ],
+    "closing": "Thank you — University Management System EA Presentation"
   }
 ]
